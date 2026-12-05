@@ -68,7 +68,7 @@ pd_xc <- convert_standard(
   materialise_table = FALSE    # keep as a view for fast iterations
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -76,32 +76,32 @@ pd_xc <- convert_standard(
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> Skipping ANALYZE - raw_combined is a view.
-#> [09:34:58] INFO  Constructing <phip_data> object
+#> [11:50:07] INFO  Constructing <phip_data> object
 #>                  -> create_data()
-#> [09:34:58] INFO  No peptide_id matched a known peptide library; none attached
-#> [09:34:58] INFO  Validating <phip_data>
+#> [11:50:07] INFO  No peptide_id matched a known peptide library; none attached
+#> [11:50:07] INFO  Validating <phip_data>
 #>                  -> validate_phip_data()
-#> [09:34:58] INFO  Checking structural requirements (shape & mandatory columns)
-#> [09:34:58] INFO  Checking outcome family availability (exist / fold_change /
+#> [11:50:07] INFO  Checking structural requirements (shape & mandatory columns)
+#> [11:50:07] INFO  Checking outcome family availability (exist / fold_change /
 #>                  raw_counts)
-#> [09:34:58] INFO  Checking collisions with reserved names
+#> [11:50:07] INFO  Checking collisions with reserved names
 #>                    - subject_id, sample_id, timepoint, peptide_id, exist,
 #>                      fold_change, counts_input, counts_hit
-#> [09:34:58] INFO  Ensuring all columns are atomic (no list-cols)
-#> [09:34:58] INFO  Checking key uniqueness
-#> [09:34:58] INFO  Validating value ranges & types for outcomes
+#> [11:50:07] INFO  Ensuring all columns are atomic (no list-cols)
+#> [11:50:07] INFO  Checking key uniqueness
+#> [11:50:07] INFO  Validating value ranges & types for outcomes
 #> Warning: Missing values are always removed in SQL aggregation functions.
 #> Use `na.rm = TRUE` to silence this warning
 #> This warning is displayed once every 8 hours.
-#> [09:34:58] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
+#> [11:50:07] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
 #>                    - warn threshold: 50%
-#> [09:34:58] INFO  Checking peptide_id coverage against peptide_library
-#> [09:34:58] INFO  Checking full grid completeness (peptide * sample)
-#> [09:34:58] OK    Counts table is a full peptide * sample grid
-#> [09:34:58] OK    Validating <phip_data> - done
-#>                  -> elapsed: 0.267s
-#> [09:34:58] OK    Constructing <phip_data> object - done
-#>                  -> elapsed: 0.299s
+#> [11:50:07] INFO  Checking peptide_id coverage against peptide_library
+#> [11:50:07] INFO  Checking full grid completeness (peptide * sample)
+#> [11:50:07] OK    Counts table is a full peptide * sample grid
+#> [11:50:07] OK    Validating <phip_data> - done
+#>                  -> elapsed: 0.338s
+#> [11:50:07] OK    Constructing <phip_data> object - done
+#>                  -> elapsed: 0.38s
 # The peptide libraries come from the companion repo
 # https://github.com/Polymerase3/phiper and are maintained by our group with
 # collaborator-provided annotations. With peptide_library = TRUE the libraries
@@ -147,7 +147,7 @@ pd_xc
 # get_counts() returns the same table as pd_xc$data_long
 get_counts(pd_xc)
 #> # A query:  ?? x 6
-#> # Database: DuckDB 1.5.6 [unknown@Linux 6.17.0-1022-azure:R 4.6.1//tmp/RtmpkvBcTG/phiperio_cache1c8630cf14a0/phip_cache.duckdb]
+#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1020-azure:R 4.6.2//tmp/Rtmp6oTgvN/phiperio_cache224263223f32/phip_cache.duckdb]
 #>   sample_id peptide_id exist fold_change   age sex  
 #>   <chr>     <chr>      <dbl>       <dbl> <dbl> <chr>
 #> 1 s1        p1             1         1.2    34 F    
@@ -178,7 +178,7 @@ Export to Parquet:
 out_parquet <- tempfile(fileext = ".parquet")
 export_parquet(pd_xc, out_parquet)
 out_parquet
-#> [1] "/tmp/RtmpkvBcTG/file1c866e406e71.parquet"
+#> [1] "/tmp/Rtmp6oTgvN/file2242744a272d.parquet"
 
 # Re-import the Parquet file directly with convert_standard()
 pd_xc_again <- convert_standard(
@@ -187,7 +187,7 @@ pd_xc_again <- convert_standard(
   materialise_table = FALSE
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -195,29 +195,29 @@ pd_xc_again <- convert_standard(
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> Skipping ANALYZE - raw_combined is a view.
-#> [09:34:58] INFO  Constructing <phip_data> object
+#> [11:50:08] INFO  Constructing <phip_data> object
 #>                  -> create_data()
-#> [09:34:58] INFO  No peptide_id matched a known peptide library; none attached
-#> [09:34:58] INFO  Validating <phip_data>
+#> [11:50:08] INFO  No peptide_id matched a known peptide library; none attached
+#> [11:50:08] INFO  Validating <phip_data>
 #>                  -> validate_phip_data()
-#> [09:34:58] INFO  Checking structural requirements (shape & mandatory columns)
-#> [09:34:58] INFO  Checking outcome family availability (exist / fold_change /
+#> [11:50:08] INFO  Checking structural requirements (shape & mandatory columns)
+#> [11:50:08] INFO  Checking outcome family availability (exist / fold_change /
 #>                  raw_counts)
-#> [09:34:58] INFO  Checking collisions with reserved names
+#> [11:50:08] INFO  Checking collisions with reserved names
 #>                    - subject_id, sample_id, timepoint, peptide_id, exist,
 #>                      fold_change, counts_input, counts_hit
-#> [09:34:58] INFO  Ensuring all columns are atomic (no list-cols)
-#> [09:34:58] INFO  Checking key uniqueness
-#> [09:34:58] INFO  Validating value ranges & types for outcomes
-#> [09:34:58] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
+#> [11:50:08] INFO  Ensuring all columns are atomic (no list-cols)
+#> [11:50:08] INFO  Checking key uniqueness
+#> [11:50:08] INFO  Validating value ranges & types for outcomes
+#> [11:50:08] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
 #>                    - warn threshold: 50%
-#> [09:34:59] INFO  Checking peptide_id coverage against peptide_library
-#> [09:34:59] INFO  Checking full grid completeness (peptide * sample)
-#> [09:34:59] OK    Counts table is a full peptide * sample grid
-#> [09:34:59] OK    Validating <phip_data> - done
-#>                  -> elapsed: 0.131s
-#> [09:34:59] OK    Constructing <phip_data> object - done
-#>                  -> elapsed: 0.144s
+#> [11:50:08] INFO  Checking peptide_id coverage against peptide_library
+#> [11:50:08] INFO  Checking full grid completeness (peptide * sample)
+#> [11:50:08] OK    Counts table is a full peptide * sample grid
+#> [11:50:08] OK    Validating <phip_data> - done
+#>                  -> elapsed: 0.166s
+#> [11:50:08] OK    Constructing <phip_data> object - done
+#>                  -> elapsed: 0.183s
 pd_xc_again
 #> ── <phip_data> ───────────────────────────────────────────────────────────────── 
 #> 
@@ -284,7 +284,7 @@ pd_lg <- convert_standard(
   materialise_table = FALSE
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -292,34 +292,34 @@ pd_lg <- convert_standard(
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> Skipping ANALYZE - raw_combined is a view.
-#> [09:34:59] INFO  Constructing <phip_data> object
+#> [11:50:08] INFO  Constructing <phip_data> object
 #>                  -> create_data()
-#> [09:34:59] INFO  Validating <phip_data>
+#> [11:50:08] INFO  Validating <phip_data>
 #>                  -> validate_phip_data()
-#> [09:34:59] INFO  Checking structural requirements (shape & mandatory columns)
-#> [09:34:59] INFO  Checking outcome family availability (exist / fold_change /
+#> [11:50:08] INFO  Checking structural requirements (shape & mandatory columns)
+#> [11:50:08] INFO  Checking outcome family availability (exist / fold_change /
 #>                  raw_counts)
-#> [09:34:59] INFO  Checking collisions with reserved names
+#> [11:50:08] INFO  Checking collisions with reserved names
 #>                    - subject_id, sample_id, timepoint, peptide_id, exist,
 #>                      fold_change, counts_input, counts_hit
-#> [09:34:59] INFO  Ensuring all columns are atomic (no list-cols)
-#> [09:34:59] INFO  Checking key uniqueness
-#> [09:34:59] INFO  Validating value ranges & types for outcomes
-#> [09:34:59] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
+#> [11:50:08] INFO  Ensuring all columns are atomic (no list-cols)
+#> [11:50:08] INFO  Checking key uniqueness
+#> [11:50:08] INFO  Validating value ranges & types for outcomes
+#> [11:50:08] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
 #>                    - warn threshold: 50%
-#> [09:34:59] INFO  Checking peptide_id coverage against peptide_library
-#> [09:34:59] INFO  Checking full grid completeness (peptide * sample)
-#> [09:34:59] INFO  Counts table is not a full peptide * sample grid
+#> [11:50:08] INFO  Checking peptide_id coverage against peptide_library
+#> [11:50:08] INFO  Checking full grid completeness (peptide * sample)
+#> [11:50:08] INFO  Counts table is not a full peptide * sample grid
 #>                    - observed rows: 6
 #>                    - expected rows: 12
-#> Warning: [09:34:59] WARN  Grid remains incomplete (auto_expand = FALSE).
+#> Warning: [11:50:08] WARN  Grid remains incomplete (auto_expand = FALSE).
 #>                  -> grid completeness
 #>                    - observed rows: 6
 #>                    - expected rows: 12.
-#> [09:34:59] OK    Validating <phip_data> - done
-#>                  -> elapsed: 0.139s
-#> [09:34:59] OK    Constructing <phip_data> object - done
-#>                  -> elapsed: 0.14s
+#> [11:50:08] OK    Validating <phip_data> - done
+#>                  -> elapsed: 0.174s
+#> [11:50:08] OK    Constructing <phip_data> object - done
+#>                  -> elapsed: 0.174s
 ```
 
 Work with the longitudinal data:
@@ -394,7 +394,7 @@ Export longitudinal data:
 out_parquet_lg <- tempfile(fileext = ".parquet")
 export_parquet(pd_lg, out_parquet_lg)
 out_parquet_lg
-#> [1] "/tmp/RtmpkvBcTG/file1c86510c2798.parquet"
+#> [1] "/tmp/Rtmp6oTgvN/file224265261af6.parquet"
 ```
 
 ## Tips and gotchas
@@ -419,22 +419,22 @@ out_parquet_lg
 
 ex <- load_example_data()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> [09:34:59] INFO  Constructing <phip_data> object
+#> [11:50:09] INFO  Constructing <phip_data> object
 #>                  -> create_data()
-#> [09:34:59] INFO  Fetching peptide metadata library via get_peptide_library()
+#> [11:50:09] INFO  Fetching peptide metadata library via get_peptide_library()
 #>                    - libraries: combined
-#> [09:34:59] INFO  Retrieving peptide metadata into DuckDB cache
+#> [11:50:09] INFO  Retrieving peptide metadata into DuckDB cache
 #>                  -> get_peptide_library(library = combined, force_refresh =
 #>                     FALSE)
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -442,7 +442,7 @@ ex <- load_example_data()
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -450,47 +450,47 @@ ex <- load_example_data()
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpkvBcTG/duckdb
+#> ℹ /tmp/Rtmp6oTgvN/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> [09:34:59] INFO  Opened DuckDB connection
+#> [11:50:09] INFO  Opened DuckDB connection
 #>                    - cache dir:
 #>                      /home/runner/.cache/R/phiperio/peptide_meta/phip_cache.duckdb
 #>                    - tables: peptide_meta_combined
-#> [09:34:59] OK    Using cached peptide_meta_combined (fast path)
-#> [09:34:59] OK    Retrieving peptide metadata into DuckDB cache - done
-#>                  -> elapsed: 0.145s
-#> [09:34:59] OK    Peptide metadata acquired
-#> [09:34:59] INFO  Validating <phip_data>
+#> [11:50:09] OK    Using cached peptide_meta_combined (fast path)
+#> [11:50:09] OK    Retrieving peptide metadata into DuckDB cache - done
+#>                  -> elapsed: 0.17s
+#> [11:50:09] OK    Peptide metadata acquired
+#> [11:50:09] INFO  Validating <phip_data>
 #>                  -> validate_phip_data()
-#> [09:34:59] INFO  Checking structural requirements (shape & mandatory columns)
-#> [09:34:59] INFO  Checking outcome family availability (exist / fold_change /
+#> [11:50:09] INFO  Checking structural requirements (shape & mandatory columns)
+#> [11:50:09] INFO  Checking outcome family availability (exist / fold_change /
 #>                  raw_counts)
-#> [09:34:59] INFO  Checking collisions with reserved names
+#> [11:50:09] INFO  Checking collisions with reserved names
 #>                    - subject_id, sample_id, timepoint, peptide_id, exist,
 #>                      fold_change, counts_input, counts_hit
-#> [09:34:59] INFO  Ensuring all columns are atomic (no list-cols)
-#> [09:34:59] INFO  Checking key uniqueness
-#> [09:34:59] INFO  Validating value ranges & types for outcomes
-#> [09:35:00] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
+#> [11:50:09] INFO  Ensuring all columns are atomic (no list-cols)
+#> [11:50:09] INFO  Checking key uniqueness
+#> [11:50:09] INFO  Validating value ranges & types for outcomes
+#> [11:50:09] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
 #>                    - warn threshold: 50%
-#> [09:35:00] INFO  Checking peptide_id coverage against peptide_library
-#> [09:35:00] INFO  Checking full grid completeness (peptide * sample)
-#> [09:35:00] INFO  Counts table is not a full peptide * sample grid
+#> [11:50:09] INFO  Checking peptide_id coverage against peptide_library
+#> [11:50:09] INFO  Checking full grid completeness (peptide * sample)
+#> [11:50:09] INFO  Counts table is not a full peptide * sample grid
 #>                    - observed rows: 80000
 #>                    - expected rows: 156000
-#> Warning: [09:35:00] WARN  Grid remains incomplete (auto_expand = FALSE).
+#> Warning: [11:50:09] WARN  Grid remains incomplete (auto_expand = FALSE).
 #>                  -> grid completeness
 #>                    - observed rows: 80000
 #>                    - expected rows: 156000.
-#> [09:35:00] OK    Validating <phip_data> - done
-#>                  -> elapsed: 0.333s
-#> [09:35:00] OK    Constructing <phip_data> object - done
-#>                  -> elapsed: 0.5s
+#> [11:50:09] OK    Validating <phip_data> - done
+#>                  -> elapsed: 0.431s
+#> [11:50:09] OK    Constructing <phip_data> object - done
+#>                  -> elapsed: 0.622s
 ex
 #> ── <phip_data> ───────────────────────────────────────────────────────────────── 
 #> 

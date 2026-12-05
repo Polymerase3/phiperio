@@ -76,94 +76,94 @@ Updates `x$data_long` in place (preserving laziness unless you later
 ``` r
 pd <- load_example_data()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp6wt2ZU/duckdb
+#> ℹ /tmp/RtmpRjamtH/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> [09:34:49] INFO  Constructing <phip_data> object
+#> [11:49:58] INFO  Constructing <phip_data> object
 #>                  -> create_data()
-#> [09:34:49] INFO  Fetching peptide metadata library via get_peptide_library()
+#> [11:49:58] INFO  Fetching peptide metadata library via get_peptide_library()
 #>                    - libraries: combined
-#> [09:34:49] INFO  Retrieving peptide metadata into DuckDB cache
+#> [11:49:58] INFO  Retrieving peptide metadata into DuckDB cache
 #>                  -> get_peptide_library(library = combined, force_refresh =
 #>                     FALSE)
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp6wt2ZU/duckdb
+#> ℹ /tmp/RtmpRjamtH/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> [09:34:49] INFO  Opened DuckDB connection
+#> [11:49:58] INFO  Opened DuckDB connection
 #>                    - cache dir:
 #>                      /home/runner/.cache/R/phiperio/peptide_meta/phip_cache.duckdb
 #>                    - tables: peptide_meta_combined
-#> [09:34:49] OK    Using cached peptide_meta_combined (fast path)
-#> [09:34:49] OK    Retrieving peptide metadata into DuckDB cache - done
-#>                  -> elapsed: 0.028s
-#> [09:34:49] OK    Peptide metadata acquired
-#> [09:34:49] INFO  Validating <phip_data>
+#> [11:49:58] OK    Using cached peptide_meta_combined (fast path)
+#> [11:49:58] OK    Retrieving peptide metadata into DuckDB cache - done
+#>                  -> elapsed: 0.045s
+#> [11:49:58] OK    Peptide metadata acquired
+#> [11:49:58] INFO  Validating <phip_data>
 #>                  -> validate_phip_data()
-#> [09:34:49] INFO  Checking structural requirements (shape & mandatory columns)
-#> [09:34:49] INFO  Checking outcome family availability (exist / fold_change /
+#> [11:49:58] INFO  Checking structural requirements (shape & mandatory columns)
+#> [11:49:58] INFO  Checking outcome family availability (exist / fold_change /
 #>                  raw_counts)
-#> [09:34:49] INFO  Checking collisions with reserved names
+#> [11:49:58] INFO  Checking collisions with reserved names
 #>                    - subject_id, sample_id, timepoint, peptide_id, exist,
 #>                      fold_change, counts_input, counts_hit
-#> [09:34:49] INFO  Ensuring all columns are atomic (no list-cols)
-#> [09:34:49] INFO  Checking key uniqueness
-#> [09:34:49] INFO  Validating value ranges & types for outcomes
-#> [09:34:49] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
+#> [11:49:58] INFO  Ensuring all columns are atomic (no list-cols)
+#> [11:49:58] INFO  Checking key uniqueness
+#> [11:49:58] INFO  Validating value ranges & types for outcomes
+#> [11:49:58] INFO  Assessing sparsity (NA/zero prevalence vs threshold)
 #>                    - warn threshold: 50%
-#> [09:34:49] INFO  Checking peptide_id coverage against peptide_library
-#> [09:34:49] INFO  Checking full grid completeness (peptide * sample)
-#> [09:34:49] INFO  Counts table is not a full peptide * sample grid
+#> [11:49:58] INFO  Checking peptide_id coverage against peptide_library
+#> [11:49:58] INFO  Checking full grid completeness (peptide * sample)
+#> [11:49:58] INFO  Counts table is not a full peptide * sample grid
 #>                    - observed rows: 80000
 #>                    - expected rows: 156000
-#> Warning: [09:34:49] WARN  Grid remains incomplete (auto_expand = FALSE).
+#> Warning: [11:49:58] WARN  Grid remains incomplete (auto_expand = FALSE).
 #>                  -> grid completeness
 #>                    - observed rows: 80000
 #>                    - expected rows: 156000.
-#> [09:34:49] OK    Validating <phip_data> - done
-#>                  -> elapsed: 0.296s
-#> [09:34:49] OK    Constructing <phip_data> object - done
-#>                  -> elapsed: 0.343s
+#> [11:49:58] OK    Validating <phip_data> - done
+#>                  -> elapsed: 0.402s
+#> [11:49:58] OK    Constructing <phip_data> object - done
+#>                  -> elapsed: 0.468s
 pd <- expand_data(pd, fill_override = list(fold_change = NA_real_))
-#> [09:34:49] INFO  Expanding <phip_data> to full grid
+#> [11:49:58] INFO  Expanding <phip_data> to full grid
 #>                  -> updating x$data_long
-#> [09:34:49] INFO  Expanding to full key * id grid
+#> [11:49:58] INFO  Expanding to full key * id grid
 #>                  -> keys: 'sample_id'; id: 'peptide_id'
-#> [09:34:49] INFO  Checking uniqueness of (key, id) pairs
-#> [09:34:49] INFO  Type probe on lazy table
+#> [11:49:58] INFO  Checking uniqueness of (key, id) pairs
+#> [11:49:58] INFO  Type probe on lazy table
 #>                  -> collect(head 0)
-#> [09:34:49] INFO  Building Cartesian product of keys and ids
-#> [09:34:49] INFO  Detecting per-key constant (recyclable) columns
+#> [11:49:58] INFO  Building Cartesian product of keys and ids
+#> [11:49:58] INFO  Detecting per-key constant (recyclable) columns
 #>                    - candidates: subject_id, group, timepoint, exist,
 #>                      counts_control, counts_hits, fold_change
-#> [09:34:49] OK    Column split decided
+#> [11:49:58] OK    Column split decided
 #>                    - recyclable: subject_id, group, timepoint
 #>                    - non-recyclable: exist, counts_control, counts_hits,
 #>                      fold_change
-#> [09:34:50] INFO  Preparing fill defaults for introduced rows
+#> [11:49:58] INFO  Preparing fill defaults for introduced rows
 #>                    - numeric/integer: exist, fold_change, counts_control,
 #>                      counts_hits
 #>                    - logical: <none>
-#> [09:34:50] INFO  Applying user-provided fill overrides
+#> [11:49:58] INFO  Applying user-provided fill overrides
 #>                    - overrides: fold_change
-#> [09:34:50] OK    Expanding to full key * id grid - done
-#>                  -> elapsed: 0.248s
-#> [09:34:50] INFO  Registering expanded table back to DB
+#> [11:49:58] OK    Expanding to full key * id grid - done
+#>                  -> elapsed: 0.246s
+#> [11:49:59] INFO  Registering expanded table back to DB
 #>                    - name: 'data_long'
 #>                    - materialise_table: TRUE
-#> [09:34:50] INFO  Registering lazy table
+#> [11:49:59] INFO  Registering lazy table
 #>                  -> name: 'data_long'; as TABLE
-#> [09:34:50] INFO  Materialising via dplyr::compute()
-#> [09:34:50] OK    Registering lazy table - done
-#>                  -> elapsed: 0.24s
-#> [09:34:50] OK    Expanding <phip_data> to full grid - done
-#>                  -> elapsed: 0.939s
+#> [11:49:59] INFO  Materialising via dplyr::compute()
+#> [11:49:59] OK    Registering lazy table - done
+#>                  -> elapsed: 0.225s
+#> [11:49:59] OK    Expanding <phip_data> to full grid - done
+#>                  -> elapsed: 0.998s
 ```
