@@ -1,3 +1,13 @@
+# phiperio 0.6.4 (2026-12-05)
+
+- The human proteome and ICAM libraries served by `get_peptide_library()` no
+  longer carry the peptide sequence `aa_seq`. The phiper repository replaced
+  both files, in its whole git history, with copies without that column, so
+  their SHA-256 checksums are updated here. Earlier phiperio versions fail the
+  checksum check for these two libraries. The combined library is unchanged.
+  A library already in the cache keeps `aa_seq` until it is fetched again
+  with `force_refresh = TRUE`.
+
 # phiperio 0.6.3 (2026-10-19)
 
 - The example data (`load_example_data()`, `phip_mixture.parquet`) gave
