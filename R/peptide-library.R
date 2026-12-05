@@ -15,12 +15,12 @@
   ),
   human_proteome = list(
     file = "human_proteome_library_09.10.26.rds",
-    sha256 = "151b17e2c097c5a33c77ebf4af81701b9563d174f825cb7f5c5304c63c1153c3",
+    sha256 = "e81b4b2daaa865533a181a0ccddeaf8be918fd7433b55d1495c1754d7996f670",
     prefixes = "humanProteome"
   ),
   icam = list(
     file = "icam_library_09.10.26.rds",
-    sha256 = "3e95d37bd00aa035b7d49bc6ab86a93c8c373fc375bef060b56ad315181ffb36",
+    sha256 = "ea2fcecaa6dff68fa523198418d1287de911709816ff2d9ddbd9132e9aeb6a5a",
     prefixes = "icam"
   )
 )
