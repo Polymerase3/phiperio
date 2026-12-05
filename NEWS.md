@@ -1,4 +1,4 @@
-# phiperio (development version)
+# phiperio 0.6.4 (2026-12-05)
 
 - The human proteome and ICAM libraries served by `get_peptide_library()` no
   longer carry the peptide sequence `aa_seq`. The phiper repository replaced
